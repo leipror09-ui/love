@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Razones por las que amo a Pily</title>
+  <style>
+    :root {
+      --primary-color: #ff4d6d;
+      --secondary-color: #ff85a1;
+      --background-color: #fff0f5;
+      --card-bg: #ffffff;
+      --text-color: #4a4a4a;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Contenedor de Música Spotify */
+    .music-container {
+      width: 100%;
+      max-width: 700px;
+      margin-bottom: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(255, 77, 109, 0.25);
+      z-index: 10;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+      z-index: 10;
+    }
+
+    h1 {
+      color: var(--primary-color);
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      color: var(--secondary-color);
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 100%;
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      box-sizing: border-box;
+      z-index: 10;
+    }
+
+    .progress {
+      font-size: 1rem;
+      color: #888;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .reasons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .reason-btn {
+      background-color: #f0f0f0;
+      color: #aaa;
+      border: 2px solid #ddd;
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: not-allowed;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+
+    .reason-btn.active {
+      background-color: var(--secondary-color);
+      color: white;
+      border-color: var(--primary-color);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+    }
+
+    .reason-btn.active:hover {
+      transform: translateY(-2px);
+      background-color: var(--primary-color);
+    }
+
+    .reason-btn.completed {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      border-color: #a5d6a7;
+      cursor: pointer;
+    }
+
+    /* Pop-up modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h3 {
+      color: var(--primary-color);
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+
+    .modal-content p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .close-btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background-color: #d93856;
+    }
+
+    /* Botón final */
+    #final-button-container {
+      display: none;
+      margin-top: 30px;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .love-btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 20px 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255, 77, 109, 0.5);
+      transition: transform 0.2s;
+    }
+
+    .love-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Estilos de Corazones Flotantes */
+    .floating-heart {
+      position: fixed;
+      font-size: 24px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 999;
+      animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.3) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reproductor Integrado de Spotify: Starboy - The Weeknd -->
+  <div class="music-container">
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7lP192_13337" width="100%" height="80" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+
+  <header>
+    <h1>Las Miles de Razones por las que Amo a Pily ❤️</h1>
+    <p class="subtitle">Descubre una a una las razones por las que eres la persona más especial de mi vida</p>
+  </header>
+
+  <div class="container">
+    <div class="progress" id="progress-text">Razones completadas: 0 / 20</div>
+    <div class="reasons-grid" id="reasons-container"></div>
+
+    <div id="final-button-container">
+      <button class="love-btn" onclick="showFinalMessage()">
+        💖 ¡Haz clic aquí para saber cuánto te amo, Pily! 💖
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="reason-modal">
+    <div class="modal-content">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <button class="close-btn" onclick="closeModal()">Continuar ❤️</button>
+    </div>
+  </div>
+
+  <script>
+    const reasons = [
+      { title: "1. Esa carita que me acelera el corazón", text: "Cada vez que te veo llegar, mi mundo se frena un segundo solo para admirar lo hermosa y guapa que eres." },
+      { title: "2. Tu piel blanquita y suave", text: "Es una de las cosas que más me fascinan de ti; me encanta acariciarte la mejilla o las manos y sentir esa calidez tan tuya." },
+      { title: "3. Tu mente tan brillante", text: "Amo lo inteligente que eres; me derrito cuando me explicas algo o me cuentas tus ideas con tanto entusiasmo." },
+      { title: "4. La paz que me das cuando estoy desarmado", text: "Eres tan sensata que cuando me siento confundido o estresado, solo necesito escucharte hablar para recuperar la calma." },
+      { title: "5. Esa sonrisa que ilumina mis días", text: "Tienes la sonrisa más linda del mundo; cuando me sonríes, siento de verdad que no me falta absolutamente nada." },
+      { title: "6. Tu forma de mirarme", text: "En tus ojitos veo una combinación perfecta de ternura e inteligencia que me hace sentir el chico más afortunado del planeta." },
+      { title: "7. Que contigo puedo ser yo mismo", text: "A tus 16 años me has enseñado lo que es la confianza verdadera; a tu lado no tengo que aparentar nada porque sé que me amas tal como soy." },
+      { title: "8. Tu madurez tan linda", text: "Tienes una cabeza tan bien puesta y un criterio tan sensato que admiro muchísimo la mujer en la que te estás convirtiendo." },
+      { title: "9. Tus abrazos que me curan todo", text: "Cuando me envuelves en tus brazos, el resto del mundo desaparece y solo existimos tú y yo." },
+      { title: "10. Que eres mi mejor amiga y mi amor", text: "Con nada me divierto tanto como contigo; nos reímos de cualquier tontería y a la vez podemos hablar de lo que sea." },
+      { title: "11. Ese atractivo tan natural tuyo", text: "Te ves absurdamente guapa despeinada, en pijama, sin una gota de maquillaje... tu belleza simplemente te sale de los poros." },
+      { title: "12. La forma en que me cuidas", text: "Tus detalles, tus consejos y el tiempo que me dedicas me demuestran todos los días lo gigante que es tu corazón." },
+      { title: "13. Nuestra complicidad con una sola mirada", text: "Me encanta que nos entendamos sin decir una sola palabra, solo con cruzarnos la mirada en medio de todos." },
+      { title: "14. Cómo me inspiras a ser mejor", text: "Ver lo lista y enfocada que eres me dan ganas de superarme cada día para ser alguien que esté a tu altura siempre." },
+      { title: "15. Perder el tiempo a tu lado", text: "A tu lado hasta el minuto más aburrido se vuelve especial; solo con estar acostados o sentados juntos sintiendo tu calor ya soy feliz." },
+      { title: "16. Tu autenticidad sin filtros", text: "Amo que eres transparente, honesta y real; no juegas a ser alguien que no eres y eso te hace infinitamente más bella." },
+      { title: "17. Que me haces cosquillas en el estómago", text: "Ya llevamos nuestro tiempo juntos, pero cada vez que sé que te voy a ver, me vuelven a dar esos nervios bonitos del primer día." },
+      { title: "18. Lo dulce que eres cuando me hablas bonito", text: "Cuando me dices cosas cariñosas con esa vocecita tuya, me derrites el alma por completo." },
+      { title: "19. Que somos el mejor equipo", text: "A nuestra edad es difícil encontrar a alguien con quien construir algo tan sano y maduro, y tú haces que todo sea fácil y bonito." },
+      { title: "20. Simplemente, porque eres tú", text: "Porque no existe en este mundo otra niña que combine de forma tan perfecta ser blanquita, inteligente, hermosa, sensata y el gran amor de mi vida." }
+    ];
+
+    let currentStep = 0;
+
+    function renderButtons() {
+      const container = document.getElementById('reasons-container');
+      container.innerHTML = '';
+
+      reasons.forEach((reason, index) => {
+        const btn = document.createElement('button');
+        btn.classList.add('reason-btn');
+        btn.innerText = reason.title;
+
+        if (index < currentStep) {
+          btn.classList.add('completed');
+          btn.innerText = "✓ " + reason.title;
+          btn.onclick = () => openModal(reason.title, reason.text);
+        } else if (index === currentStep) {
+          btn.classList.add('active');
+          btn.onclick = () => openModal(reason.title, reason.text, true);
+        } else {
+          btn.disabled = true;
+        }
+
+        container.appendChild(btn);
+      });
+
+      document.getElementById('progress-text').innerText = `Razones completadas: ${currentStep} / ${reasons.length}`;
+    }
+
+    let isAdvancing = false;
+
+    function openModal(title, text, advances = false) {
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-text').innerText = text;
+      document.getElementById('reason-modal').style.display = 'flex';
+      isAdvancing = advances;
+      createHearts(12);
+    }
+
+    function closeModal() {
+      document.getElementById('reason-modal').style.display = 'none';
+      if (isAdvancing) {
+        currentStep++;
+        if (currentStep === reasons.length) {
+          document.getElementById('final-button-container').style.display = 'block';
+          createHearts(30);
+        }
+        renderButtons();
+      }
+    }
+
+    function showFinalMessage() {
+      openModal(
+        "¡Eres el amor de mi vida, Pily!",
+        "Estas 20 razones expresan un poquito de todo lo que siento por ti. Gracias por ser tan genial, hermosa y única conmigo. ¡Te amo infinitamente!"
+      );
+      createHearts(40);
+    }
+
+    /* Lluvia de Corazones */
+    function createHearts(amount) {
+      const heartSymbols = ['💖', '💕', '💗', '💓', '❤️', '🌸'];
+      for (let i = 0; i < amount; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.classList.add('floating-heart');
+          heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.bottom = '-20px';
+          heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+      }
+    }
+
+    renderButtons();
+  </script>
+</body>
+</html>
